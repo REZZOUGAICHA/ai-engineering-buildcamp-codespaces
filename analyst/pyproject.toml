@@ -11,6 +11,7 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "pyyaml>=6.0.3",
     "sqlglot>=30.29.0",
+    "streamlit>=1.67.0",
 ]
 
 [dependency-groups]
