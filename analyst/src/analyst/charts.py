@@ -108,8 +108,10 @@ def to_altair(spec):
 
     df = pd.DataFrame(spec.data)
     fmt = {"USD": "$,.0f", "percent": ".2%"}.get(spec.unit, ",.0f")
-    y = alt.Y("value:Q", title=spec.unit, axis=alt.Axis(format=fmt, grid=True, gridColor="#ecebe8",
-                                                        domain=False, ticks=False))
+    # Bars must start at 0 (their length is the value). A line doesn't: from 0, a 3% drop
+    # looked like a flat line, so the line's axis fits the data instead.
+    y = alt.Y("value:Q", title=spec.unit, scale=alt.Scale(zero=spec.kind != "line"),
+              axis=alt.Axis(format=fmt, grid=True, gridColor="#ecebe8", domain=False, ticks=False))
     tip = [alt.Tooltip(c, title=c) for c in df.columns if c != "value"] + \
           [alt.Tooltip("value:Q", title=spec.unit, format=fmt)]
     base = alt.Chart(df, title=alt.Title(spec.title, anchor="start", fontSize=13, fontWeight=600))
