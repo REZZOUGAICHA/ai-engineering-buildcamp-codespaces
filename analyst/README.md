@@ -255,6 +255,11 @@ To see the dashboard, open your Logfire project at logfire.pydantic.dev after
 asking a few questions in the app. Traces only hold data the role was already
 allowed to see, because they leave the machine too.
 
+The trace of *"Why did revenue drop in March 2026?"*: the span tree on the left,
+and the service's error rate, latency and most frequent operations on the right.
+
+![Logfire trace and service overview](docs/6_logfire.png)
+
 ## Project layout
 
 ```
