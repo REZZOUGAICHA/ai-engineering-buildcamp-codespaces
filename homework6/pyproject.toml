@@ -1,0 +1,21 @@
+[project]
+name = "homework6"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "REZZOUG AICHA", email = "la_rezzoug@esi.dz" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "minsearch>=0.2.0",
+    "pydantic-ai>=2.71.0",
+    "pydantic-ai-slim[groq]>=2.71.0",
+    "python-dotenv>=1.2.3",
+]
+
+[project.scripts]
+homework6 = "homework6:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"

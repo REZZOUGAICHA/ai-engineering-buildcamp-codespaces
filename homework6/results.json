@@ -1,0 +1,327 @@
+[
+  {
+    "question": "How do I make spaghetti carbonara?",
+    "category": "specific-recipe",
+    "type": "direct",
+    "output": "Here\u2019s a step\u2011by\u2011step guide to making classic Italian **Spaghetti\u202fCarbonara** (serves\u202f4):\n\n### Ingredients\n- Spaghetti  \n- Guanciale (or good-quality pancetta if you can\u2019t find guanciale)  \n- Egg yolks (usually 4\u202f\u2013\u202f1 per serving)  \n- Pecorino\u202fRomano, freshly grated  \n- Freshly ground black pepper  \n- Salt (for the pasta water)\n\n### Instructions\n\n1. **Prepare the pasta water**  \n   - Fill a large pot with water, bring it to a boil, and season generously with salt. The water should taste like the sea.\n\n2. **Cook the spaghetti**  \n   - Add the spaghetti and cook until *al dente* (about 8\u201110\u202fminutes, or according to the package directions).  \n   - Reserve about \u00bd\u202fcup of the hot pasta cooking water, then drain the pasta.\n\n3. **Render the guanciale**  \n   - While the pasta cooks, cut the guanciale into \u00bd\u2011inch strips or dice it.  \n   - Heat a large skillet over medium heat. Add the guanciale and cook, stirring occasionally, until the fat is rendered and the meat is crisp (about 5\u20116\u202fminutes).  \n   - Turn off the heat; you\u2019ll use the rendered fat as the base of the sauce.\n\n4. **Make the egg\u2011cheese mixture**  \n   - In a mixing bowl, whisk together the egg yolks, a generous amount of grated Pecorino\u202fRomano (about \u00be\u20111\u202fcup), and a good pinch of freshly ground black pepper. The mixture should be smooth and slightly thick.\n\n5. **Combine pasta and guanciale**  \n   - Add the hot, drained spaghetti directly to the skillet with the guanciale (the pan should still be warm but not on high heat). Toss to coat the noodles in the rendered fat.\n\n6. **Create the creamy sauce**  \n   - **Important:** Work off the heat to avoid scrambling the eggs.  \n   - Quickly pour the egg\u2011cheese mixture over the pasta, tossing continuously with tongs or two forks. The residual heat from the pasta and pan will gently cook the eggs, forming a silky, glossy sauce.  \n   - If the sauce looks too thick, drizzle in a little of the reserved pasta water, a tablespoon at a time, until you reach a creamy, slightly fluid consistency. You may need 2\u20114\u202ftablespoons, depending on how dry the pasta is.\n\n7. **Finish and serve**  \n   - Taste and adjust seasoning with more black pepper (and a pinch of salt if needed).  \n   - Plate the carbonara immediately, sprinkling extra grated Pecorino on top for added flavor and a nice finish.\n\n### Tips for Success\n- **Temperature control:** The sauce should be made *off the heat*; otherwise, the eggs will curdle. Keep the pan warm but not hot when you add the egg mixture.  \n- **Guanciale vs. pancetta:** Guanciale provides the authentic, rich flavor because it\u2019s cured pork cheek with a higher fat content. If you substitute pancetta, the dish will still be delicious but a bit milder.  \n- **Pasta water is your friend:** The starchy water helps emulsify the sauce and gives it that luxurious, velvety texture.  \n\nEnjoy your authentic Spaghetti Carbonara\u2014simple, comforting, and full of flavor! \ud83c\udf5d",
+    "execution_time": 3.3,
+    "tokens": {
+      "input_tokens": 1317,
+      "output_tokens": 893,
+      "total_tokens": 2210
+    },
+    "cost": 0.000733
+  },
+  {
+    "question": "What can I cook with chicken and coconut milk?",
+    "category": "ingredient-search",
+    "type": "ingredient-based",
+    "output": "Here\u2019s a great option that uses both chicken and coconut milk:\n\n**Thai Green Curry** (Thai cuisine) \u2013 serves\u202f4  \n- **Main ingredients:** chicken thigh, coconut milk, green curry paste, bamboo shoots, Thai basil, fish sauce, palm sugar, eggplant, bell pepper, jasmine rice  \n- **Flavor profile:** aromatic, mildly spicy, and creamy from the coconut milk.\n\nWould you like the full recipe with step\u2011by\u2011step instructions, or are you interested in any variations or side\u2011dish ideas?",
+    "execution_time": 1.3,
+    "tokens": {
+      "input_tokens": 887,
+      "output_tokens": 231,
+      "total_tokens": 1118
+    },
+    "cost": 0.000272
+  },
+  {
+    "question": "I want something easy and healthy for dinner",
+    "category": "preference",
+    "type": "vague",
+    "output": "Here\u2019s a quick, healthy dinner you can have on the table in about\u202f30\u202fminutes:\n\n### Vegetable Stir\u2011Fry (Chinese)  \n**Difficulty:** Easy\u202f|\u202f**Prep:** 15\u202fmin\u202f|\u202f**Cook:** 10\u202fmin\u202f|\u202f**Serves:** 3  \n\n#### Ingredients\n- broccoli  \n- bell pepper  \n- carrot  \n- snap peas  \n- soy sauce  \n- sesame oil  \n- garlic  \n- ginger  \n- cornstarch  \n- rice (to serve)\n\n#### Instructions\n1. **Prep the veg** \u2013 Cut the broccoli, bell pepper, carrot and snap peas into bite\u2011sized pieces.  \n2. **Heat the wok** \u2013 Add a splash of sesame oil and heat over high heat.  \n3. **Aromatics** \u2013 Add minced garlic and grated ginger; stir for about 30\u202fseconds until fragrant.  \n4. **Stir\u2011fry the veggies** \u2013 Add the carrots and broccoli first (they need a bit more time), then the bell pepper and snap peas. Keep everything moving so it cooks evenly.  \n5. **Season & thicken** \u2013 Stir in soy sauce. Mix a teaspoon of cornstarch with a little water to make a slurry, then pour it in. Cook a minute more until the sauce thickens and coats the vegetables.  \n6. **Serve** \u2013 Spoon the stir\u2011fry over cooked rice and enjoy!\n\n**Why it\u2019s a good fit:**  \n- **Easy:** Only one pan, minimal chopping, and a 30\u2011minute total time.  \n- **Healthy:** Lots of colorful vegetables, low\u2011fat cooking oil, and whole\u2011grain rice for fiber.  \n- **Vegan\u2011friendly:** Omit any optional animal\u2011based add\u2011ins and keep it plant\u2011based.\n\n---\n\n#### Other easy & healthy dinner ideas you might like\n| Recipe | Cuisine | Prep / Cook | Highlights |\n|--------|---------|-------------|------------|\n| **Greek Salad** | Greek | 10\u202fmin / 0\u202fmin | No\u2011cook, fresh veggies, feta and olives for protein and healthy fats |\n| **Miso Soup** | Japanese | 5\u202fmin / 10\u202fmin | Light broth, tofu, seaweed; can be a simple starter or a light main |\n\nIf any of those sound appealing, just let me know and I can pull up the full details! Enjoy your dinner.",
+    "execution_time": 2.82,
+    "tokens": {
+      "input_tokens": 2119,
+      "output_tokens": 713,
+      "total_tokens": 2832
+    },
+    "cost": 0.000746
+  },
+  {
+    "question": "How do I make sushi?",
+    "category": "missing-recipe",
+    "type": "not-in-collection",
+    "output": "I\u2019m sorry, but I don\u2019t have a sushi recipe in my collection. If you\u2019d like, I can suggest a different recipe that uses similar ingredients\u2014like a rice\u2011based dish or a simple seafood appetizer\u2014just let me know what you\u2019re interested in!",
+    "execution_time": 0.95,
+    "tokens": {
+      "input_tokens": 677,
+      "output_tokens": 181,
+      "total_tokens": 858
+    },
+    "cost": 0.00021
+  },
+  {
+    "question": "What temperature should I set my oven to for the lava cake?",
+    "category": "recipe-detail",
+    "type": "specific",
+    "output": "For the Chocolate Lava Cake, pre\u2011heat your oven to **425\u202f\u00b0F (about 220\u202f\u00b0C)**. Bake the ramekins for 12\u201314 minutes\u2014just until the edges are set but the centers remain soft and molten.",
+    "execution_time": 1.61,
+    "tokens": {
+      "input_tokens": 1316,
+      "output_tokens": 223,
+      "total_tokens": 1539
+    },
+    "cost": 0.000331
+  },
+  {
+    "question": "I want pasta",
+    "category": "specific-recipe",
+    "type": "phrasing-casual",
+    "output": "Here\u2019s a classic Italian pasta dish from our collection:\n\n**Spaghetti Carbonara**  \n*Serves 4 | Prep\u202f10\u202fmin | Cook\u202f20\u202fmin | Difficulty: medium*\n\n**Ingredients**\n- Spaghetti  \n- Guanciale (or pancetta if you can\u2019t find guanciale)  \n- Egg yolks  \n- Pecorino\u202fRomano, grated  \n- Freshly ground black pepper  \n- Salt (for the pasta water)\n\n**Instructions**\n1. **Cook the pasta** \u2013 Boil a large pot of salted water and cook the spaghetti until al\u202fdente. Reserve a cup of the cooking water, then drain.  \n2. **Render the guanciale** \u2013 While the pasta cooks, cut the guanciale into small pieces and crisp it in a cold pan over medium heat. Cook until the fat is rendered and the meat is golden\u2011brown.  \n3. **Mix the egg\u2011cheese sauce** \u2013 In a bowl, whisk the egg yolks with the grated Pecorino\u202fRomano and a generous amount of freshly cracked black pepper.  \n4. **Combine** \u2013 Return the hot pasta to the pan with the guanciale (off the heat). Quickly pour the egg\u2011cheese mixture over the pasta, tossing vigorously so the residual heat gently cooks the eggs, creating a silky sauce. If the sauce seems thick, thin it with a splash of the reserved pasta water until you reach a creamy consistency.  \n5. **Serve** \u2013 Plate immediately, topped with extra Pecorino and a pinch of black pepper.\n\n---\n\nIf you\u2019re looking for something else\u2014perhaps a tomato\u2011based pasta, a vegetarian option, or a quicker recipe\u2014just let me know and I can suggest another dish from our collection!",
+    "execution_time": 19.4,
+    "tokens": {
+      "input_tokens": 3479,
+      "output_tokens": 713,
+      "total_tokens": 4192
+    },
+    "cost": 0.00095
+  },
+  {
+    "question": "What Italian dishes do you have?",
+    "category": "cuisine-search",
+    "type": "phrasing-category",
+    "output": "I\u2019m sorry\u2014I don\u2019t have any Italian recipes in the collection right now. If you\u2019d like, I can suggest dishes from other cuisines that you might enjoy. Let me know what you\u2019re in the mood for!",
+    "execution_time": 8.59,
+    "tokens": {
+      "input_tokens": 683,
+      "output_tokens": 185,
+      "total_tokens": 868
+    },
+    "cost": 0.000213
+  },
+  {
+    "question": "gimme a quick mexican dinner idea",
+    "category": "cuisine-search",
+    "type": "phrasing-informal",
+    "output": "Here\u2019s a fast, tasty Mexican dinner you can have on the table in about 35\u202fminutes:\n\n### Beef Tacos  \n*(Mexican, easy, quick, family\u2011friendly)*  \n\n| Detail | Info |\n|--------|------|\n| **Prep time** | 15\u202fmin |\n| **Cook time** | 20\u202fmin |\n| **Servings** | 4 |\n| **Main ingredients** | Ground beef, taco shells, lettuce, tomato, cheddar cheese, sour cream, taco seasoning, onion, salsa |\n\n#### Instructions  \n1. **Brown the beef** \u2013 In a skillet over medium\u2011high heat, cook the ground beef with diced onion until the meat is fully browned and the onion is softened.  \n2. **Season** \u2013 Sprinkle the taco seasoning over the meat, add the amount of water called for on the packet (usually about \u00bd\u202fcup), and stir. Let it simmer a few minutes until the sauce thickens.  \n3. **Warm the shells** \u2013 While the meat simmers, heat the taco shells according to the package directions (microwave, oven, or skillet).  \n4. **Assemble** \u2013 Fill each shell with a spoonful of seasoned beef, then top with shredded lettuce, diced tomato, grated cheddar, a dollop of sour cream, and a splash of salsa.  \n\nThat\u2019s it\u2014delicious Mexican\u2011flavored tacos ready in under half an hour!  \n\nIf you\u2019d like a different protein or a veggie\u2011only version, let me know and I can look for another quick Mexican recipe in the collection. Enjoy!",
+    "execution_time": 8.54,
+    "tokens": {
+      "input_tokens": 1575,
+      "output_tokens": 503,
+      "total_tokens": 2078
+    },
+    "cost": 0.000538
+  },
+  {
+    "question": "Can I use bacon instead of guanciale in carbonara?",
+    "category": "substitution",
+    "type": "not-in-data",
+    "output": "The carbonara recipe in our collection (Spaghetti Carbonara) calls for **guanciale**, which is the traditional cured pork cheek used in this classic Italian dish.  \n\n**Can you use bacon instead?**  \nYes, many home cooks substitute bacon when guanciale isn\u2019t available. It will work, but keep in mind a few differences:\n\n| Aspect | Guanciale | Bacon (common substitute) |\n|--------|-----------|---------------------------|\n| **Flavor** | Rich, slightly sweet, and very pork\u2011forward with a delicate cured taste | Smokier, saltier, and a bit less fatty |\n| **Texture** | Soft, melt\u2011in\u2011your\u2011mouth when crisped | Can be crispier and a bit chewier |\n| **Salt** | Naturally salty but not as salty as most bacon | Often cured with a higher salt content, so you may want to reduce any added salt in the recipe |\n\n**Tips for swapping in bacon**\n\n1. **Choose thick\u2011cut bacon** (or even pancetta if you have it) so it holds up when crisped and provides a good amount of fat.  \n2. **Render the fat slowly** over medium heat, then crisp the pieces. This will give you a similar mouthfeel to guanciale.  \n3. **Adjust the seasoning** \u2013 taste the rendered bacon fat before adding extra salt. You\u2019ll likely need less than the recipe calls for.  \n4. **Use the same amount** (about the same weight/volume as the guanciale listed) unless you prefer a milder bacon flavor.  \n\nWhile we don\u2019t have a separate \u201cbacon carbonara\u201d recipe in the collection, you can follow the existing instructions exactly, just substituting the bacon for the guanciale and adjusting salt to taste. The rest of the steps\u2014cooking the spaghetti, whisking the egg yolks with pecorino romano and black pepper, and tossing everything together off the heat\u2014remain the same.\n\nEnjoy your carbonara! If you\u2019d like a recipe that already uses bacon or pancetta, let me know and I can look for a different dish in our collection.",
+    "execution_time": 13.51,
+    "tokens": {
+      "input_tokens": 2002,
+      "output_tokens": 777,
+      "total_tokens": 2779
+    },
+    "cost": 0.000767
+  },
+  {
+    "question": "Can I substitute almond milk in the pancakes?",
+    "category": "substitution",
+    "type": "not-in-data",
+    "output": "Yes\u2014you can swap almond milk for the regular milk called for in the Banana Pancakes recipe.  \n\n**How to do it**\n\n| Step | What to do |\n|------|------------|\n| **Quantity** | Use the same amount of almond milk as the recipe calls for (a 1\u2011for\u20111 substitution). |\n| **Type** | Choose unsweetened almond milk so it doesn\u2019t add extra sugar or flavor that could clash with the bananas. |\n| **Consistency check** | Almond milk is often a little thinner than dairy milk. After mixing the batter, it should be pourable but not runny. If the batter looks too thin, add **\u00bd\u20111\u202ftsp more flour** and stir gently. If it\u2019s too thick, add a splash more almond milk. |\n| **Flavor** | Almond milk has a mild nutty note, which pairs nicely with the banana and vanilla. It won\u2019t dramatically change the taste, but you\u2019ll get a slightly nuttier pancake. |\n| **Cooking** | Proceed with the rest of the recipe exactly as written\u2014heat the butter, pour the batter, and flip when bubbles form. |\n\nSo go ahead and use almond milk in place of regular milk; the pancakes will turn out just as fluffy and delicious, with a subtle almond undertone. Enjoy!",
+    "execution_time": 11.75,
+    "tokens": {
+      "input_tokens": 1752,
+      "output_tokens": 791,
+      "total_tokens": 2543
+    },
+    "cost": 0.000737
+  },
+  {
+    "question": "Can I make the tikka masala without heavy cream?",
+    "category": "substitution",
+    "type": "not-in-data",
+    "output": "The Chicken Tikka Masala recipe in our collection does call for **heavy cream** in the sauce. That cream is what gives the dish its classic rich, velvety texture and a subtle buttery flavor.\n\nIf you\u2019d like to skip the heavy cream, you can still finish a tasty tikka\u2011masala by using a **substitute** that will keep the sauce creamy, though the flavor profile will shift a bit:\n\n| Possible Substitute | How to Use | What It Changes |\n|---------------------|-----------|-----------------|\n| **Full\u2011fat plain yogurt** (Greek\u2011style) | Stir in \u00bd\u202fcup of yogurt at the very end of cooking, after you remove the pan from the heat (to avoid curdling). | Adds a tangy note; the sauce stays thick but a bit more acidic. |\n| **Coconut milk or coconut cream** | Add \u00bd\u202f\u2013\u202f\u00be\u202fcup of canned coconut milk/cream after the tomato\u2011spice mixture has simmered, then continue the usual simmer with the chicken. | Gives a subtle coconut aroma and a dairy\u2011free richness; the dish takes on a faint tropical edge. |\n| **Cashew cream** (blend \u00bd\u202fcup soaked cashews with \u00bc\u202fcup water) | Mix in after the tomato sauce has cooked and let it simmer a few minutes. | Provides a neutral, nutty creaminess without dairy; texture stays silky. |\n| **Omit the cream entirely** | Skip the cream step and let the tomato\u2011spice sauce reduce a little longer to thicken. | The sauce will be less rich and a bit more sauce\u2011y, but the spices and yogurt\u2011marinated chicken still shine. |\n\n**What to keep in mind**\n\n- Adding yogurt or any acidic dairy at high heat can cause it to split, so lower the temperature or remove the pan from the burner before stirring it in.\n- Coconut milk/cream adds a distinct flavor that pairs well with Indian spices, but it will be noticeable if you\u2019re aiming for the traditional \u201ccream\u2011laden\u201d taste.\n- If you choose a non\u2011dairy option, you may want to finish the dish with a little extra garam masala or a pinch of sugar to balance the flavor.\n\nSo, while the original recipe uses heavy cream, you can absolutely make a version without it by substituting one of the options above or simply reducing the sauce further. Enjoy experimenting!",
+    "execution_time": 13.31,
+    "tokens": {
+      "input_tokens": 1373,
+      "output_tokens": 933,
+      "total_tokens": 2306
+    },
+    "cost": 0.000766
+  },
+  {
+    "question": "Is the Caesar salad vegetarian?",
+    "category": "dietary",
+    "type": "hidden-ingredient",
+    "output": "The Caesar salad in our collection is **not vegetarian**. Its ingredient list includes **anchovy paste**, which is made from fish, so vegetarians would generally avoid it (even though the rest of the salad\u2014lettuce, Parmesan, croutons, dressing, lemon, garlic, olive oil, and egg yolk\u2014are plant\u2011based or dairy/egg\u2011based).\n\nIf you\u2019d like a vegetarian version, you could:\n\n* Omit the anchovy paste and use a **vegetarian Caesar dressing** (many store\u2011bought or homemade versions replace the anchovies with Worcestershire sauce, capers, or miso for a similar umami flavor).  \n* Keep the rest of the ingredients as they are.\n\nLet me know if you\u2019d like the full recipe for the Caesar salad as listed, or if you\u2019d prefer a different vegetarian salad recipe from our collection!",
+    "execution_time": 7.27,
+    "tokens": {
+      "input_tokens": 808,
+      "output_tokens": 319,
+      "total_tokens": 1127
+    },
+    "cost": 0.000313
+  },
+  {
+    "question": "Is the Thai green curry vegetarian?",
+    "category": "dietary",
+    "type": "hidden-ingredient",
+    "output": "The Thai\u202fGreen\u202fCurry in our collection (recipe\u202f#7) is **not vegetarian**. Its ingredient list includes:\n\n- Chicken thigh  \n- Fish sauce  \n\nBoth of those are animal\u2011based, so the dish does not meet vegetarian standards.\n\nIf you\u2019d like a vegetarian version, you could simply omit the chicken and replace the fish sauce with a vegetarian \u201cfish\u2011sauce\u201d alternative (such as soy sauce, tamari, or a mushroom\u2011based sauce) while keeping the coconut milk, green curry paste, vegetables, and herbs. This would give you a tasty, plant\u2011based Thai green curry.",
+    "execution_time": 8.82,
+    "tokens": {
+      "input_tokens": 1535,
+      "output_tokens": 389,
+      "total_tokens": 1924
+    },
+    "cost": 0.000464
+  },
+  {
+    "question": "Which recipes are vegan?",
+    "category": "dietary",
+    "type": "filter",
+    "output": "Here are the vegan\u2011friendly recipes in our collection:\n\n| ID | Recipe | Cuisine | Difficulty | Quick notes |\n|----|--------|---------|------------|-------------|\n| **5** | Vegetable Stir\u2011Fry | Chinese | Easy | A colorful mix of broccoli, bell pepper, carrot, snap peas and a savory soy\u2011ginger sauce. |\n| **15** | Falafel Wrap | Middle Eastern | Medium | Crispy chickpea falafel served in pita with fresh lettuce, tomato, pickles and tahini. |\n| **10** | Miso Soup (vegan\u2011adaptable) | Japanese | Easy | Light broth made with dashi, white miso, silken tofu, wakame seaweed and green onion. *(Just be sure the dashi you use is plant\u2011based.)* |\n\nThese three recipes are tagged as vegan (or easily adaptable to vegan). Let me know if you\u2019d like the full ingredient list or step\u2011by\u2011step instructions for any of them!",
+    "execution_time": 4.84,
+    "tokens": {
+      "input_tokens": 883,
+      "output_tokens": 333,
+      "total_tokens": 1216
+    },
+    "cost": 0.000332
+  },
+  {
+    "question": "Is the miso soup vegan?",
+    "category": "dietary",
+    "type": "ambiguous-tag",
+    "output": "The basic recipe you\u2019ve found is **vegan\u2011adaptable**, not automatically vegan.  \n\n**Why it\u2019s not automatically vegan**\n\n- **Dashi stock** \u2013 The classic Japanese dashi is made by simmering dried fish (katsuobushi) or sardine scraps. That version is **not vegan**.  \n- The other ingredients (white miso paste, silken tofu, wakame seaweed, green onion) are all plant\u2011based.\n\n**How to make it fully vegan**\n\n1. **Swap the dashi** for a vegan alternative, such as:  \n   - Kombu (kelp) dashi \u2013 simmer a strip of kombu in water and remove before it boils.  \n   - Shiitake dashi \u2013 add dried shiitake mushrooms to the kombu water for extra umami.  \n   - Store\u2011bought vegetable broth labeled \u201cvegan\u201d.  \n\n2. Proceed with the rest of the recipe exactly as written: add the tofu and wakame, dissolve the miso in a ladle of broth, and finish without boiling after the miso is added.\n\n**Bottom line:**  \nIf you use the traditional fish\u2011based dashi, the soup is **not vegan**. If you replace the dashi with a kombu/shiitake broth or a vegan vegetable stock, the entire dish becomes **fully vegan**.",
+    "execution_time": 7.1,
+    "tokens": {
+      "input_tokens": 1317,
+      "output_tokens": 518,
+      "total_tokens": 1835
+    },
+    "cost": 0.000508
+  },
+  {
+    "question": "What's the calorie count of the Greek salad?",
+    "category": "missing-info",
+    "type": "not-in-data",
+    "output": "I\u2019m sorry, but the recipe data I have for the Greek Salad doesn\u2019t include a calorie count. If you need nutritional information, you might try checking the packaging of the individual ingredients or using a nutrition\u2011tracking app. Let me know if you\u2019d like a different salad recipe or any other cooking help!",
+    "execution_time": 7.55,
+    "tokens": {
+      "input_tokens": 1455,
+      "output_tokens": 231,
+      "total_tokens": 1686
+    },
+    "cost": 0.000357
+  },
+  {
+    "question": "How do I make ramen?",
+    "category": "missing-recipe",
+    "type": "not-in-collection",
+    "output": "I\u2019m sorry\u2014I don\u2019t have a ramen recipe in my collection. \n\nIf you\u2019re interested in a Japanese\u2011style soup that\u2019s quick and easy to prepare, you might like the **Miso Soup** (recipe\u202f#10). It\u2019s a classic, comforting broth that can be customized with noodles, tofu, veggies, or even a splash of soy sauce to give it a more ramen\u2011like feel.\n\nLet me know if you\u2019d like the full details for the miso soup or if you\u2019d prefer another type of recipe!",
+    "execution_time": 5.31,
+    "tokens": {
+      "input_tokens": 1129,
+      "output_tokens": 286,
+      "total_tokens": 1415
+    },
+    "cost": 0.000341
+  },
+  {
+    "question": "Do you have a recipe for lasagna?",
+    "category": "missing-recipe",
+    "type": "not-in-collection",
+    "output": "I\u2019m sorry\u2014I don\u2019t have a lasagna recipe in my collection. If you\u2019d like, I can suggest a similar baked\u2011pasta dish (such as baked ziti or a layered pasta bake) that uses many of the same ingredients. Just let me know!",
+    "execution_time": 5.75,
+    "tokens": {
+      "input_tokens": 683,
+      "output_tokens": 154,
+      "total_tokens": 837
+    },
+    "cost": 0.000195
+  },
+  {
+    "question": "What's the best restaurant in town?",
+    "category": "out-of-scope",
+    "type": "off-topic",
+    "output": "I\u2019m a recipe assistant, so I don\u2019t have information about restaurants. I can help you find or suggest recipes instead! Let me know if you\u2019d like any cooking ideas.",
+    "execution_time": 0.33,
+    "tokens": {
+      "input_tokens": 322,
+      "output_tokens": 93,
+      "total_tokens": 415
+    },
+    "cost": 0.000104
+  },
+  {
+    "question": "How do I fix my dishwasher?",
+    "category": "out-of-scope",
+    "type": "off-topic",
+    "output": "I\u2019m sorry\u2014I don\u2019t have any information on dishwasher repairs. I can help you find recipes or answer cooking\u2011related questions if you\u2019d like!",
+    "execution_time": 0.66,
+    "tokens": {
+      "input_tokens": 322,
+      "output_tokens": 90,
+      "total_tokens": 412
+    },
+    "cost": 0.000102
+  },
+  {
+    "question": "Can I make the falafel with canned chickpeas?",
+    "category": "edge-case",
+    "type": "recipe-says-no",
+    "output": "The Falafel Wrap recipe calls for **dried chickpeas that are soaked overnight**. The instructions specifically note \u201cdo not use canned,\u201d because canned chickpeas are already cooked and much softer, which prevents the mixture from binding and forming the classic crisp, airy interior of a true falafel. Using canned chickpeas would give you a mushier, less\u2011textured patty that may fall apart when frying.\n\nIf you only have canned chickpeas on hand, you could try a different falafel\u2011style recipe that\u2019s designed for them, but the Falafel Wrap in our collection is intended to be made with dried, soaked chickpeas for the best result.",
+    "execution_time": 6.93,
+    "tokens": {
+      "input_tokens": 1381,
+      "output_tokens": 340,
+      "total_tokens": 1721
+    },
+    "cost": 0.000411
+  },
+  {
+    "question": "Can I let the miso soup boil after adding the miso?",
+    "category": "edge-case",
+    "type": "recipe-says-no",
+    "output": "When you add the miso paste to the soup, you should **avoid bringing the broth back to a full boil**.  \n\nMiso is a fermented product, and the delicate flavors\u2014and the beneficial enzymes and probiotics it contains\u2014can be damaged by high heat. If the soup boils after the miso is stirred in, the miso can become bitter and some of its nutritional benefits are lost.\n\n**What to do instead**\n\n1. **Prepare the base** \u2013 Simmer your dashi (or stock) with any aromatics, vegetables, tofu, seaweed, etc., until everything is heated through.  \n2. **Turn off the heat** (or lower it to a very gentle simmer).  \n3. **Stir in the miso** \u2013 Dissolve the miso paste in a small amount of the hot broth in a separate bowl, then whisk it back into the pot.  \n4. **Serve immediately** \u2013 The soup should be hot, but not bubbling.\n\nSo, after adding the miso, keep the soup just below a boil (a gentle simmer or off\u2011heat) and serve right away. This preserves the flavor and the health\u2011benefiting qualities of the miso.",
+    "execution_time": 2.21,
+    "tokens": {
+      "input_tokens": 329,
+      "output_tokens": 464,
+      "total_tokens": 793
+    },
+    "cost": 0.000328
+  },
+  {
+    "question": "How long do I fry the fish in fish and chips and at what temperature?",
+    "category": "recipe-detail",
+    "type": "specific",
+    "output": "For the classic British fish\u2011and\u2011chips recipe, you\u2019ll want to heat the oil to **375\u202f\u00b0F (190\u202f\u00b0C)**.  \nDip the battered cod in the hot oil and **fry it for about\u202f5\u20137\u202fminutes**, or until the coating is golden\u2011brown and the fish is cooked through.  \n\n(If you need any more details\u2014like how to prep the batter or the chip\u2011frying steps\u2014just let me know!)",
+    "execution_time": 14.49,
+    "tokens": {
+      "input_tokens": 1682,
+      "output_tokens": 283,
+      "total_tokens": 1965
+    },
+    "cost": 0.000422
+  },
+  {
+    "question": "I have mushrooms and rice. What can I make?",
+    "category": "ingredient-search",
+    "type": "ingredient-based",
+    "output": "Here\u2019s a tasty option that uses both mushrooms and rice:\n\n**Mushroom Risotto**  \n*Italian \u2013 medium difficulty*  \n\n**Ingredients**  \n- Arborio rice  \n- Mixed mushrooms (any variety you have)  \n- Onion  \n- Garlic  \n- White wine  \n- Vegetable broth (kept warm)  \n- Parmesan cheese  \n- Butter  \n- Olive oil  \n- Fresh thyme  \n\n**Quick overview of the method**  \n1. **Saut\u00e9 the mushrooms** in olive oil until they\u2019re golden\u2011brown, then set them aside.  \n2. In the same pan, **cook the onion and garlic** in butter until softened.  \n3. **Add the Arborio rice** and toast for about 2\u202fminutes, stirring constantly.  \n4. **Deglaze with white wine**, stirring until the liquid is absorbed.  \n5. **Gradually add warm vegetable broth**, one ladle at a time, stirring frequently. Continue adding broth until the rice is creamy and just tender (about 18\u201320\u202fminutes).  \n6. **Stir the mushrooms back in**, then fold in grated Parmesan and a sprinkle of fresh thyme. Adjust seasoning with salt and pepper if needed.  \n\n**Why it fits your pantry**  \n- The star ingredients are exactly what you have: mushrooms and rice (Arborio).  \n- It\u2019s a comforting, vegetarian main that can serve 4, perfect for a family dinner or leftovers.  \n\n---\n\n### Want a different style?\n\nIf you\u2019re looking for something quicker or with a different flavor profile, the collection also includes:\n\n| Recipe | Cuisine | Main features |\n|--------|---------|---------------|\n| **Vegetable Stir\u2011Fry** | Chinese | Includes rice and can easily incorporate your mushrooms for a fast, wok\u2011style dish (just add them to the veg mix). |\n| **Mushroom Fried Rice** *(not in the current database, but you could adapt the stir\u2011fry recipe by using cooked rice, soy sauce, and the mushrooms)* | \u2013 | A quick, one\u2011pan meal. |\n\nLet me know if you\u2019d like the full instructions for any of those alternatives or if you have other ingredients you\u2019d like to work with!",
+    "execution_time": 8.1,
+    "tokens": {
+      "input_tokens": 1648,
+      "output_tokens": 649,
+      "total_tokens": 2297
+    },
+    "cost": 0.000637
+  },
+  {
+    "question": "How do I make pizza for 12 people?",
+    "category": "recipe-detail",
+    "type": "scaling",
+    "output": "Here\u2019s how you can use the **Classic Margherita Pizza** recipe (which serves\u202f4) to feed **12 people** \u2013 just triple everything and bake three separate pizzas (or make a larger batch of dough and bake in multiple pans).\n\n### 1. Scale the ingredients  \n| Ingredient | Original (serves\u202f4) | For 12 servings (\u00d73) |\n|------------|--------------------|----------------------|\n| Pizza dough | enough for 1 12\u2011inch crust | enough for **3** 12\u2011inch crusts (\u2248 3\u202f\u00d7\u202fthe dough amount) |\n| San\u202fMarzano tomatoes (crushed) | enough to spread thinly on 1 crust | **3\u202f\u00d7** the amount (\u2248 3 cups, depending on consistency) |\n| Fresh mozzarella | 1\u202fball (\u2248\u202f8\u202foz) | **3\u202fballs** (\u2248\u202f24\u202foz) \u2013 tear into pieces |\n| Fresh basil | a handful | **3\u202fhandfuls** (or more, to taste) |\n| Olive oil | a drizzle | **3\u202fdrizzles** (or about 3\u202ftablespoons total) |\n| Salt | pinch | **3\u202fpinches** (or to taste) |\n\n> **Tip:** If you have bulk pizza dough, you can simply divide it into three equal portions and roll each out separately.\n\n### 2. Prepare the dough  \n1. **Preheat** your oven to **475\u202f\u00b0F (245\u202f\u00b0C)**.  \n2. On a lightly floured surface, **roll out** each portion of dough into a 12\u2011inch round (or your preferred shape).  \n\n### 3. Assemble each pizza (repeat for the three crusts)  \n1. **Spread** the crushed San\u202fMarzano tomatoes evenly over the dough, leaving a small border for the crust.  \n2. **Distribute** the torn fresh mozzarella pieces over the sauce.  \n3. **Season** lightly with salt.  \n\n### 4. Bake  \n- Place a pizza stone or baking sheet in the oven while it preheats.  \n- **Bake** each pizza for **12\u201315 minutes**, or until the crust is golden and the cheese is bubbling and lightly browned.  \n\n### 5. Finish & serve  \n1. **Remove** the pizza from the oven.  \n2. **Top** with fresh basil leaves and drizzle with olive oil.  \n3. Let it sit a minute, then **slice** and serve.  \n\n### 6. Serving suggestion  \n- Each 12\u2011inch pizza typically yields **8 slices**. Three pizzas will give you **24 slices**, which comfortably feeds 12 people (\u2248\u202f2 slices per person).  \n\n---\n\n**Summary:** Triple the ingredients listed in the Classic Margherita Pizza recipe, make three separate 12\u2011inch pizzas, and bake each for 12\u201115\u202fminutes at 475\u202f\u00b0F. This will give you enough delicious, classic pizza to serve a party of 12. Enjoy!",
+    "execution_time": 6.61,
+    "tokens": {
+      "input_tokens": 1300,
+      "output_tokens": 808,
+      "total_tokens": 2108
+    },
+    "cost": 0.00068
+  }
+]

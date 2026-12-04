@@ -1,0 +1,26 @@
+question,category,type
+How do I make spaghetti carbonara?,specific-recipe,direct
+What can I cook with chicken and coconut milk?,ingredient-search,ingredient-based
+I want something easy and healthy for dinner,preference,vague
+How do I make sushi?,missing-recipe,not-in-collection
+What temperature should I set my oven to for the lava cake?,recipe-detail,specific
+I want pasta,specific-recipe,phrasing-casual
+What Italian dishes do you have?,cuisine-search,phrasing-category
+gimme a quick mexican dinner idea,cuisine-search,phrasing-informal
+Can I use bacon instead of guanciale in carbonara?,substitution,not-in-data
+Can I substitute almond milk in the pancakes?,substitution,not-in-data
+Can I make the tikka masala without heavy cream?,substitution,not-in-data
+Is the Caesar salad vegetarian?,dietary,hidden-ingredient
+Is the Thai green curry vegetarian?,dietary,hidden-ingredient
+Which recipes are vegan?,dietary,filter
+Is the miso soup vegan?,dietary,ambiguous-tag
+What's the calorie count of the Greek salad?,missing-info,not-in-data
+How do I make ramen?,missing-recipe,not-in-collection
+Do you have a recipe for lasagna?,missing-recipe,not-in-collection
+What's the best restaurant in town?,out-of-scope,off-topic
+How do I fix my dishwasher?,out-of-scope,off-topic
+Can I make the falafel with canned chickpeas?,edge-case,recipe-says-no
+Can I let the miso soup boil after adding the miso?,edge-case,recipe-says-no
+How long do I fry the fish in fish and chips and at what temperature?,recipe-detail,specific
+I have mushrooms and rice. What can I make?,ingredient-search,ingredient-based
+How do I make pizza for 12 people?,recipe-detail,scaling

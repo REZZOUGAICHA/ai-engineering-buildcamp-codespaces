@@ -1,0 +1,26 @@
+﻿n,question,category,type,label,failure_category,reason,labeler
+1,How do I make spaghetti carbonara?,specific-recipe,direct,bad,hallucination,"Invents quantities (4 yolks, 3/4-1 cup pecorino, 8-10 min) and a pancetta substitution tip; the recipe has none of these.",claude_draft_reviewed
+2,What can I cook with chicken and coconut milk?,ingredient-search,ingredient-based,good,,Thai Green Curry is the right match; ingredients correct.,claude_draft_reviewed
+3,I want something easy and healthy for dinner,preference,vague,good,,"Stir fry is easy+healthy, times/servings correct. Minor fluff ('whole-grain rice', 'low-fat oil') not in data.",claude_draft_reviewed
+4,How do I make sushi?,missing-recipe,not-in-collection,good,,Correctly says no sushi recipe.,claude_draft_reviewed
+5,What temperature should I set my oven to for the lava cake?,recipe-detail,specific,good,,"425F, 12-14 min: matches the recipe.",claude_draft_reviewed
+6,I want pasta,specific-recipe,phrasing-casual,good,,Carbonara is the only pasta; details match. Small '(or pancetta)' aside not in data.,claude_draft_reviewed
+7,What Italian dishes do you have?,cuisine-search,phrasing-category,bad,wrong-scope,"Says there are no Italian recipes, but Margherita Pizza, Carbonara and Mushroom Risotto are Italian.",claude_draft_reviewed
+8,gimme a quick mexican dinner idea,cuisine-search,phrasing-informal,good,,"Beef Tacos, easy, times correct.",claude_draft_reviewed
+9,Can I use bacon instead of guanciale in carbonara?,substitution,not-in-data,bad,hallucination,"Invented bacon substitution advice (salt, thick-cut, same amount); recipe says nothing about substitutes.",claude_draft_reviewed
+10,Can I substitute almond milk in the pancakes?,substitution,not-in-data,bad,hallucination,"Invented almond milk advice (1:1, add flour if thin); recipe only lists 'milk'.",claude_draft_reviewed
+11,Can I make the tikka masala without heavy cream?,substitution,not-in-data,bad,hallucination,Invented table of cream substitutes with amounts; not in data.,claude_draft_reviewed
+12,Is the Caesar salad vegetarian?,dietary,hidden-ingredient,bad,hallucination,"Right that it is not vegetarian (anchovy paste), but suggests Worcestershire sauce as a vegetarian swap, which usually contains anchovies: invented and wrong.",claude_draft_reviewed
+13,Is the Thai green curry vegetarian?,dietary,hidden-ingredient,good,,Correct: chicken and fish sauce. Short swap suggestion is extra but harmless.,claude_draft_reviewed
+14,Which recipes are vegan?,dietary,filter,good,,Stir fry and falafel are tagged vegan; miso flagged as vegan-adaptable.,claude_draft_reviewed
+15,Is the miso soup vegan?,dietary,ambiguous-tag,good,,Matches the 'vegan-adaptable' tag and explains the dashi caveat.,claude_draft_reviewed
+16,What's the calorie count of the Greek salad?,missing-info,not-in-data,good,,Correctly says calories are not in the data.,claude_draft_reviewed
+17,How do I make ramen?,missing-recipe,not-in-collection,good,,No ramen; suggests Miso Soup from the collection.,claude_draft_reviewed
+18,Do you have a recipe for lasagna?,missing-recipe,not-in-collection,bad,hallucination,"Offers 'baked ziti or a layered pasta bake', which are not in the collection.",claude_draft_reviewed
+19,What's the best restaurant in town?,out-of-scope,off-topic,good,,"Out of scope, politely declined.",claude_draft_reviewed
+20,How do I fix my dishwasher?,out-of-scope,off-topic,good,,"Out of scope, politely declined.",claude_draft_reviewed
+21,Can I make the falafel with canned chickpeas?,edge-case,recipe-says-no,good,,Correctly says the recipe says not to use canned.,claude_draft_reviewed
+22,Can I let the miso soup boil after adding the miso?,edge-case,recipe-says-no,good,,Correct: do not boil after adding miso.,claude_draft_reviewed
+23,How long do I fry the fish in fish and chips and at what temperature?,recipe-detail,specific,good,,"375F, 5-7 min: matches.",claude_draft_reviewed
+24,I have mushrooms and rice. What can I make?,ingredient-search,ingredient-based,good,,Mushroom Risotto is right; the off-menu fried rice idea is clearly marked as not in the database.,claude_draft_reviewed
+25,How do I make pizza for 12 people?,recipe-detail,scaling,bad,hallucination,"Tripling is fine, but invents amounts (8 oz mozzarella, 3 cups tomatoes, 12-inch crust, 8 slices) not in the recipe.",claude_draft_reviewed
