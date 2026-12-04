@@ -24,6 +24,7 @@ import streamlit as st
 
 from analyst import trace
 from analyst.answer import ask
+from analyst.charts import ChartSpec, table_rows, to_altair
 from analyst.executor import Executor
 from analyst.facts import fmt_amount
 
@@ -140,6 +141,13 @@ def show_answer(m):
                 st.markdown(f'<div class="kpi"><span class="kpi-value">{h["value"]}</span>'
                             f'{change}</div>', unsafe_allow_html=True)
             st.markdown(s.get("Answer", m["content"]))
+            for c in m.get("charts", []):
+                spec = ChartSpec(**c)
+                st.altair_chart(to_altair(spec), width="stretch")
+                with st.expander("Chart data"):  # the chart's exact numbers, as text
+                    st.dataframe(table_rows(spec), hide_index=True)
+                    if spec.omitted:
+                        st.caption("Hidden (fewer than 5 customers): " + ", ".join(spec.omitted))
             if h and h["chips"]:
                 chips = "".join(f'<span class="chip">{html.escape(dim)} <b>{html.escape(g)}</b></span>'
                                 for dim, g in h["chips"])
@@ -183,7 +191,7 @@ with st.sidebar:
                         help="Demo switch. A real deployment takes the role from the login.")
     if "ctx" not in st.session_state or st.session_state.role != role:
         new_session(role)  # a new role is a new conversation, so a new trace
-    if st.button("New conversation", use_container_width=True):
+    if st.button("New conversation", width="stretch"):
         new_session(role)
         st.rerun()
     total = trace.totals([u for m in st.session_state.messages if m["role"] == "assistant"
@@ -218,6 +226,7 @@ if prompt:
         "role": "assistant", "content": a.text, "behavior": a.behavior,
         "sections": sections(a.text), "headline": headline(a, executor.layer),
         "answer_id": a.answer_id, "tool_calls": a.plan.tool_calls,
+        "charts": [c.model_dump() for c in a.charts],
         "sql": {rid: r.sql for rid, r in a.results.items()},
         "usage_rows": a.usage, "usage": trace.totals(a.usage)})
     st.rerun()
