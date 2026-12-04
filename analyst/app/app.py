@@ -161,9 +161,11 @@ def show_answer(m):
             st.markdown("**Agent steps** · " + " → ".join(
                 [f"`{t}`" for t in m["tool_calls"]] + ["plan"] +
                 (["SQL", "writer", "verifier"] if m["sql"] else [])))
-            for rid, sql in m["sql"].items():
-                st.caption(f"{rid} · SQL compiled by code, not by the model")
-                st.code(sql, language="sql")
+            # Managers don't need SQL; the data team does, to audit a number. Off by default.
+            if m["sql"] and st.toggle("Show SQL (for the data team)", key=f"sql_{m['answer_id']}"):
+                for rid, sql in m["sql"].items():
+                    st.caption(f"{rid} · SQL compiled by code, not by the model")
+                    st.code(sql, language="sql")
 
         left, right = st.columns([3, 1])
         left.markdown(f'<div class="meta">{cost_text(m["usage"])}</div>', unsafe_allow_html=True)

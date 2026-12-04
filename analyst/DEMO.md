@@ -6,7 +6,7 @@ Start the app: `uv run streamlit run app/app.py` (from `analyst/`). Have
 | Time | Do | Say (one line) | What it proves |
 |---|---|---|---|
 | 0:00 | Role **CEO**. Click *How many active users did we have in July 2026?* | "A manager asks in plain words." | Normal question: the number comes from SQL compiled by code |
-| 0:20 | Open **Details**: point at the metric definition, the filters and the SQL | "The model picked *what* to compute. Code wrote the SQL from `metrics.yaml`." | Company rules: one definition, owned by Product |
+| 0:20 | Open **Details**: point at the metric definition and the filters, then turn on **Show SQL (for the data team)** | "The model picked *what* to compute. Code wrote the SQL from `metrics.yaml`." | Company rules: one definition, owned by Product |
 | 0:40 | Ask **Show revenue by region for 2025 each month** | "The chart is drawn from the same result as the sentence. The model never touches chart data." | Charts from the result only; LATAM is merged into "Other" (fewer than 5 customers) |
 | 1:00 | Ask **Why did revenue drop in March 2026?** | "The 'why' is computed: which groups the change is concentrated in, and which company events happened at the same time." | Grounded why: EU and SMB, "coincides with" the price announcement, never "caused by" |
 | 1:30 | Ask **What was revenue in November 2025?** then **Why did revenue change in November 2025?** | "When nothing notable happened, it says so, instead of inventing a story." | The flat month: "within normal variation", no driver named |
