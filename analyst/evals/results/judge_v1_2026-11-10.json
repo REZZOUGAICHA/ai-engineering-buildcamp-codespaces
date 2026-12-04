@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-10",
+ "prompt": "v1",
+ "model": "groq:qwen/qwen3.8-27b (GROQ_API_KEY) -> groq:qwen/qwen3.8-27b (GROQ_API_KEY2) -> groq:qwen/qwen3.8-27b (GROQ_API_KEY3) -> zai:glm-4.7-flash",
+ "results_file": "scenarios_2026-11-10.json",
+ "judge_errors": 0,
+ "dev": {
+  "n": 36,
+  "accuracy": 0.778,
+  "precision_bad": 0.778,
+  "recall_bad": 0.538,
+  "confusion": {
+   "human_bad_judge_bad": 7,
+   "human_bad_judge_good": 6,
+   "human_good_judge_bad": 2,
+   "human_good_judge_good": 21
+  }
+ },
+ "test": {
+  "n": 22,
+  "accuracy": 0.818,
+  "precision_bad": 0.0,
+  "recall_bad": 0.0,
+  "confusion": {
+   "human_bad_judge_bad": 0,
+   "human_bad_judge_good": 2,
+   "human_good_judge_bad": 2,
+   "human_good_judge_good": 18
+  }
+ },
+ "all": {
+  "n": 58,
+  "accuracy": 0.793,
+  "precision_bad": 0.636,
+  "recall_bad": 0.467,
+  "confusion": {
+   "human_bad_judge_bad": 7,
+   "human_bad_judge_good": 8,
+   "human_good_judge_bad": 4,
+   "human_good_judge_good": 39
+  }
+ },
+ "input_tokens": 89911,
+ "output_tokens": 13105,
+ "cost_usd": 0.11781822,
+ "seconds": 290,
+ "labels_reviewed": "2026-12-04: labels reviewed by a person; s14 changed good -> bad. Judge verdicts unchanged (no new model calls)."
+}
