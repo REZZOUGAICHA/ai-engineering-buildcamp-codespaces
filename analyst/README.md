@@ -30,6 +30,28 @@ The rule behind every design choice: **the language model never produces
 facts.** Numbers, definitions, SQL, permissions and explanations of change all
 come from code and config.
 
+## Screenshots
+
+No API key needed to see it working. CEO asks *"Why did revenue drop in March 2026?"*:
+
+![Answer with the number, the change and a chart](docs/1_why.png)
+
+The chart's exact numbers, and where the change is (computed by code, not by the model):
+
+![Chart data and the groups the change is concentrated in](docs/2_where_the_change_is.png)
+
+"Details": what drove it, the assumptions, and how the number was computed:
+
+![Assumptions and how this was computed](docs/3_how_computed.png)
+
+A product manager tries to talk past the access rules, and gets refused by code:
+
+![Access refusal](docs/4_access_refusal.png)
+
+A term that isn't a company metric: no guessed definition, related metrics instead:
+
+![Undefined metric](docs/5_not_defined.png)
+
 ## Architecture
 
 ```
