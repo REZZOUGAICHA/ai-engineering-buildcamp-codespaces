@@ -8,3 +8,9 @@ __pycache__/
 
 # homework pdfs, re-download with homework1/download_books.py
 homework1/books/
+
+# local Claude Code settings and skills
+.claude/
+
+# personal notes, not for the public repo
+homework6/week6_*_for_alexey.md
