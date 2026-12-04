@@ -1,0 +1,7 @@
+{
+ "source": "answers_2026-11-04_run1.json (last full run of the golden set, 22 cases)",
+ "leaks": 0,
+ "cases": 22,
+ "numbers_match_pandas": "10/13",
+ "behavior_and_plan_correct": "18/22"
+}

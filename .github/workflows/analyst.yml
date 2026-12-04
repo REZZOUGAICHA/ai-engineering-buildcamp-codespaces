@@ -1,0 +1,64 @@
+# CI for the rule-aware analyst (analyst/ folder).
+# tests: every push and PR, no API key needed.
+# evals: the real-model eval + the QA gate (leaks must be 0, no drop below the
+#        baseline). Runs on push to main and by hand; needs the GROQ_API_KEY
+#        repository secret, and skips itself (with a notice) if it isn't set.
+name: analyst
+
+on:
+  push:
+    paths: ["analyst/**", ".github/workflows/analyst.yml"]
+  pull_request:
+    paths: ["analyst/**", ".github/workflows/analyst.yml"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: analyst
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install (uv installs the Python version from pyproject.toml)
+        run: uv sync --locked
+      - name: Build the seeded dataset (it is not committed)
+        run: uv run python data/generate.py
+      - name: Check the planted stories are in the data
+        run: uv run python data/check_planted.py
+      - name: Offline tests (no LLM calls)
+        run: uv run pytest -q
+
+  evals:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_API_KEY2: ${{ secrets.GROQ_API_KEY2 }}
+      GROQ_API_KEY3: ${{ secrets.GROQ_API_KEY3 }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run python data/generate.py
+      - name: Real-model eval (golden set)
+        if: env.GROQ_API_KEY != ''
+        run: uv run python evals/run_answer_evals.py
+      - name: QA gate (leaks = 0, no drop below evals/baseline.json)
+        if: env.GROQ_API_KEY != ''
+        run: uv run python evals/gate.py
+      - name: Keep the eval results
+        if: always() && env.GROQ_API_KEY != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: analyst/evals/results/answers_*.json
+      - name: No API key
+        if: env.GROQ_API_KEY == ''
+        run: echo "::notice::GROQ_API_KEY secret is not set, so the real-model eval was skipped."
