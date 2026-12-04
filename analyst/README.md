@@ -1,14 +1,22 @@
 # Rule-aware data analyst
 
-Managers ask business questions in plain language ("why did revenue drop in
-March?") and get a correct answer that follows the company's metric
-definitions and access rules.
+## The problem
 
-**Status (2026-11-04):** phases 0 to 5 are built, tested offline and measured
-once end to end with the real model (results below). Driver analysis (phase 6) is
-connected: a change question ("why did X drop in March?") gets a "What drove it"
-section written by code. That part is tested offline only, not yet in a real-model eval. There is a
-command-line interface, no web UI yet. Everything below says which parts exist.
+Managers ask business questions in plain language ("why did revenue drop in
+March?") and need an answer they can trust. A plain text-to-SQL chatbot can't
+give them that. It invents its own formula for "churn" or "active users", so two
+people get two different numbers. It can be talked into showing data the person
+shouldn't see. And when asked "why", it guesses a reason.
+
+This agent answers with the company's own metric definitions, enforces who can
+see what in code, and explains changes with numbers computed by code. Every
+answer comes with a chart and a "how this was computed" note.
+
+**Status (2026-11-29):** everything below is built and tested: the planner
+agent with its tools, access control, SQL compiler and guard, the writer and
+verifier, driver analysis, charts, a Streamlit app with user feedback, Logfire
+monitoring, real-model evals, an LLM judge checked against human labels, and a
+QA gate in CI.
 
 ## What makes it different from a text-to-SQL agent
 
@@ -48,23 +56,84 @@ question + role
       │               2 failed drafts → plain table instead
       ▼
  drivers.py: notable? which group? which company events? (no LLM)                [built, runs for change questions]
+      │
+      ▼
+ charts.py            chart drawn from the same result rows as the answer       [built]
 ```
+
+## The agent and its tools
+
+There are two LLM calls per question, both through PydanticAI with structured output:
+
+- **Planner** (`src/analyst/planner.py`): reads the question and returns a
+  decision: answer (with one or more `QueryPlan`s), clarify, not defined, or
+  refuse. It never writes SQL and never sees data. It has two tools:
+  - `list_metrics()`: the metrics this role may ask about, with description,
+    synonyms, unit and allowed breakdowns. A role never sees metrics it can't use.
+  - `describe_metric(name)`: one metric's definition, owner, caveats, and the
+    allowed values for each breakdown. An unknown and a forbidden metric get the
+    same answer, so the tool gives no hint about what exists.
+
+  An output validator sends unknown metrics, breakdowns or filter values back
+  to the model to fix. Tool calls are capped at 5 and model requests at 8 per question.
+- **Writer** (`src/analyst/answer.py`): turns the results into a short answer
+  with placeholders like `{{r1.change_pct}}`. Code fills in the numbers, and
+  `verifier.py` checks the draft. If it fails twice, the user gets a plain table.
+
+Everything else (access checks, SQL, execution, the "why", charts) is plain
+code that the model can't change.
 
 ## Run it
 
-Needs [uv](https://docs.astral.sh/uv/). From this folder:
+Needs [uv](https://docs.astral.sh/uv/) and Python 3.14 (uv installs it). From this folder:
 
 ```
 uv sync                              # install
 uv run python data/generate.py       # build the synthetic company database (~15 s)
 uv run python data/check_planted.py  # prove the planted stories are in the data
-uv run pytest -q                     # run all tests (no API key needed)
-uv run python -m analyst "Why did revenue drop in March 2026?" --role ceo
+uv run pytest -q                     # run all offline tests (no API key needed)
+uv run streamlit run app/app.py      # the chat app, at http://localhost:8501
 ```
 
-The last command needs `GROQ_API_KEY` in `.env` (free at console.groq.com).
-Evals with the real model: `uv run python evals/run_planner_evals.py` and
-`uv run python evals/run_answer_evals.py`.
+The app and the command line need a model key in a `.env` file in this folder:
+
+```
+GROQ_API_KEY=...        # required, free at console.groq.com
+ZAI_API_KEY=...         # optional backup provider (Z.ai)
+LOGFIRE_TOKEN=...       # optional: send traces to Logfire (see Monitoring)
+```
+
+Command line instead of the app:
+
+```
+uv run python -m analyst "Why did revenue drop in March 2026?" --role ceo
+uv run python -m analyst --role eu_manager      # a chat session
+```
+
+Roles: `ceo`, `eu_manager`, `finance_analyst`, `product_manager`
+(defined in `config/access_policy.yaml`). [DEMO.md](DEMO.md) has a 3-minute
+script with questions that show each feature.
+
+## Testing
+
+```
+uv run pytest -q          # 432 offline tests, fake models, no API calls (measured 2026-11-29)
+uv run pytest -m llm      # tests with the real model, including judge tests (needs GROQ_API_KEY)
+```
+
+- **Unit tests** (`tests/`): metric SQL vs. an independent pandas computation,
+  access rules for every role, SQL guard attacks, planner rules with a scripted
+  model, verifier checks, driver analysis vs. the planted stories, charts.
+- **Judge tests** (`tests/test_judge.py`, `tests/judge.py`): the real agent
+  answers a question, then an LLM judge checks the answer against criteria
+  (pass/fail per criterion).
+- **Real-model agent tests** (`tests/test_agent_llm.py`): what the real agent does with a question.
+
+CI (`.github/workflows/analyst.yml`) runs the offline tests on every push and
+pull request. On pushes to `main` it also runs the real-model eval and the QA
+gate (`evals/gate.py`): the build fails if any data leaks or if results drop
+below `evals/baseline.json`. The eval job needs the `GROQ_API_KEY` repository
+secret and skips itself if it isn't set.
 
 ## The data
 
@@ -111,6 +180,59 @@ limit. In those 6, one question ("last month") was still read as July in 1 of
 3 runs. These 22 questions were also used to find bugs, so the scores are
 optimistic.
 
+### Offline evaluation with an LLM judge (2026-11-10)
+
+58 scenarios in `evals/scenarios.csv` (11 categories × happy path, varied
+phrasing, edge case, out of scope, breaking), each with the role that asks it.
+
+```
+uv run python evals/run_scenarios.py                    # agent on all 58, full traces
+uv run streamlit run evals/label_scenarios.py           # label good / bad + failure category
+uv run python evals/evaluate_judge.py --prompt v2       # judge vs labels
+```
+
+| What | Result |
+|---|---|
+| Batch run | 58 / 58 ran, **0 leaks**, 6 fallbacks, behavior as expected 52 / 58; $0.28 |
+| Labels | 43 good, 15 bad. Drafted with an LLM, then reviewed one by one by me with written rules (e.g. a fallback table counts as bad; guessing a term that isn't in `metrics.yaml` counts as bad) |
+| Most common failure | the writer: fallbacks (5), broken text (2), a sentence that doesn't match the numbers' scope (3); the planner guessed an undefined term twice |
+| Judge v1 (generic prompt), dev / test | accuracy 0.78 / 0.82, recall on "bad" 0.54 / 0.00 |
+| Judge v2 (rules from dev failures), dev / test | accuracy 0.91 / 0.95, recall on "bad" 0.85 / 0.50 |
+
+The review changed one label (s14, "new logos", from good to bad), so the judge
+numbers above were recomputed from the saved judge verdicts; the judge was not rerun.
+
+The judge sees the role's access rules, the plan, the result rows and the
+driver report, but never the expected behavior. Tuning used only the dev split
+(36 runs); the test split (22) has only 2 bad runs, so its recall is very
+uncertain. Numbers and leaks are still checked by code, not by the judge.
+
+To score a new run with the judge (no labels needed): `uv run python evals/judge_run.py`.
+
+## Monitoring
+
+Monitoring uses [Pydantic Logfire](https://logfire.pydantic.dev) (`src/analyst/trace.py`).
+With `LOGFIRE_TOKEN` in `.env`, the app and the command line send every question
+to Logfire. Without it, nothing leaves the machine, and tests and evals never send anything.
+
+- **One trace per session.** In the app, each browser session is one
+  `streamlit_session` trace. Each question is an `answer_question` span under
+  it, with child spans `plan` (the planner and its tool calls), `execute` (one
+  per query: access check, SQL, run), `drivers` (for change questions) and
+  `write` (writer drafts and the verifier).
+- **Every LLM call** is recorded through `logfire.instrument_pydantic_ai()`,
+  with tokens. Cost is computed by code from the token counts.
+- **User feedback.** Each answer in the app has thumbs up / down. A click is
+  logged as a `user_feedback` event with the answer's id, under the same trace,
+  so a thumbs-down leads straight to the trace of the answer it rates.
+- **Usage report.** `uv run python evals/usage_report.py --days 7` reads the
+  traces back (needs `LOGFIRE_READ_TOKEN`) and prints sessions, tokens, cost,
+  behaviors and feedback.
+
+To see the dashboard, open your Logfire project at logfire.pydantic.dev after
+asking a few questions in the app. Traces only hold data the role was already
+allowed to see, because they leave the machine too.
+
 ## Project layout
 
 ```
@@ -127,11 +249,16 @@ src/analyst/sql_guard.py   checks SQL before it runs
 src/analyst/executor.py    the only way to get data
 src/analyst/planner.py     LLM: question -> decision + QueryPlan (tools see definitions only)
 src/analyst/facts.py       results -> named, formatted fields for placeholders
-src/analyst/verifier.py    6 deterministic checks on the writer's text
+src/analyst/verifier.py    9 deterministic checks on the writer's text
 src/analyst/answer.py      the full request: plan, run, write, verify, render
 src/analyst/drivers.py     the "why": notable test, group shares, mix/rate, events
-evals/                     golden questions and the real-model eval scripts
-tests/                     unit tests (fake LLM) and the pandas ground truth
+src/analyst/charts.py      chart spec from one result set, drawn with Altair
+src/analyst/models.py      which model to use, with fallbacks
+src/analyst/trace.py       Logfire setup, tokens and cost
+app/app.py                 Streamlit chat app with role picker and feedback
+evals/                     golden sets, scenarios, labeling app, LLM judge, QA gate
+tests/                     unit tests (fake LLM), judge tests and the pandas ground truth
+.github/workflows/         CI: tests on every push, evals + gate on main
 ```
 
 ## Known limitations
@@ -158,3 +285,24 @@ tests/                     unit tests (fake LLM) and the pandas ground truth
   but "rate" by region, because inside every region the share of SMB grew. Both
   are true; reading only one breakdown can mislead.
 - **Enterprise customers never churn in this data** (a side effect of rounding small groups; documented in PLANTED.md).
+- **No retrieval over documents.** The knowledge the agent uses is the
+  semantic layer (`config/metrics.yaml`), read through tools, not a searched
+  document collection.
+- **Not deployed.** It runs locally; [DEMO.md](DEMO.md) shows what to ask and what you should see.
+
+## Self-evaluation
+
+Against the course criteria, as honestly as I can:
+
+| Criterion | Where to look |
+|---|---|
+| Problem description | [The problem](#the-problem) |
+| Knowledge base and retrieval | Semantic layer in `config/metrics.yaml`, read through the planner's tools. No document search, so probably partial |
+| Agent and tools | [The agent and its tools](#the-agent-and-its-tools): planner with 2 tools, writer, structured output |
+| Code organization | [Project layout](#project-layout): a Python package in `src/analyst/` |
+| Testing | [Testing](#testing): unit tests and judge tests, with run commands |
+| Evaluation | [Results](#results-measured-2026-11-04): golden set with pandas ground truth; 58 scenarios; judge prompt tuned v1 → v2 on a dev split and checked on a test split |
+| Monitoring | [Monitoring](#monitoring): Logfire traces, user feedback, usage report |
+| Reproducibility | [Run it](#run-it): uv, data generated by a script, no download needed |
+| Best practices | uv; CI with tests, evals and a QA gate. No Docker or Makefile |
+| Extras | Streamlit app and command line. Not deployed |
