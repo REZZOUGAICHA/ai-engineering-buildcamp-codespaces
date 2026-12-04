@@ -1,4 +1,4 @@
-"""Phase 5: facts, verifier, renderer and the full pipeline (fake models, no API calls)."""
+"""Facts, verifier, renderer and the full pipeline (fake models, no API calls)."""
 
 from datetime import date
 

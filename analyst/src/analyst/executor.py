@@ -1,6 +1,6 @@
 """Run a QueryPlan for a role: authorize, compile, guard, execute, protect.
 
-This is the only function the agent will call to get data. The database is
+This is the only way the agent gets data. The database is
 opened read-only, with file and network access switched off and the settings
 locked, so even SQL that slipped past the guard couldn't read files.
 """

@@ -32,6 +32,7 @@ from analyst import policy as access
 from analyst.plan import QueryPlan
 from analyst.policy import PolicyError
 
+LAST_MONTH = re.compile(r"\blast month\b", re.I)
 MAX_TOOL_CALLS = 5
 # Tool calls + output retries, so a confused model can't loop for long.
 MAX_REQUESTS = 8
@@ -73,6 +74,7 @@ class PlannerDeps:
     data_from: date
     data_as_of: date
     tool_calls: list[str] = field(default_factory=list)
+    question: str = ""  # for code checks on the plan (e.g. "last month")
 
     @property
     def metrics(self):
@@ -212,6 +214,25 @@ def check_decision(ctx: RunContext[PlannerDeps], dec: PlannerDecision) -> Planne
                 if bad:
                     raise ModelRetry(f"Filter values {bad} are not valid for {f.dimension}. "
                                      f"Valid: {', '.join(layer.dimensions[f.dimension].values)}.")
+        # Measured 2026-11-11: "Revenue in LATAM for 2025" was planned with no filter, and
+        # the answer gave the company total as LATAM's. A value the question names must be
+        # in the plan (as a filter or a breakdown), or be the role's own row filter.
+        row = access.role_rules(d.policy, d.role).row_filter
+        for value, dims in named_values(d.question, layer).items():
+            covered = any(dim in p.dimensions or any(f.dimension == dim and value in
+                                                     [v.lower() for v in f.values] for f in p.filters)
+                          for p in dec.plans for dim in dims)
+            own = row is not None and row.dimension in dims and value in [v.lower() for v in row.values]
+            if not (covered or own):
+                raise ModelRetry(f"The question names {value!r} ({' or '.join(dims)}), but no plan "
+                                 f"filters or breaks down by it. Add the filter; don't drop it.")
+        # Measured 2026-11-04 and 2026-11-10: "last month" sometimes became July
+        # (the month before the last full month), even with the date in the prompt.
+        if LAST_MONTH.search(d.question):
+            last_start, last_end = d.data_as_of.replace(day=1), d.data_as_of + timedelta(days=1)
+            if not any(p.end == last_end and p.start <= last_start for p in dec.plans):
+                raise ModelRetry(f"'last month' is the last full month: start {last_start}, "
+                                 f"end {last_end} (end exclusive). Fix the plan's dates.")
     elif dec.behavior == "not_defined":
         if not dec.unknown_term:
             raise ModelRetry("behavior 'not_defined' needs unknown_term.")
@@ -292,6 +313,35 @@ def names_rows_outside_access(question, layer, rules):
     return None
 
 
+def named_values(text, layer):
+    """{value (lowercase): [dimensions that have it]} for every dimension value the text
+    names as a whole word. Codes written in capitals in the config (EU, NA, SMB) must
+    match exactly ("na" can be an ordinary word); other names ignore case
+    ("enterprise" is both a plan and a segment)."""
+    found = {}
+    for name, dim in layer.dimensions.items():
+        for v in dim.values:
+            flags = 0 if v.isupper() else re.I
+            if re.search(rf"(?<![A-Za-z]){re.escape(v)}(?![A-Za-z])", text, flags):
+                found.setdefault(v.lower(), []).append(name)
+    return found
+
+
+def names_forbidden_breakdown(question, layer, policy, role):
+    """The policy message if the question names a value of a dimension this role may not
+    use at all ("EU" for a product manager, who has no regional view). Else None.
+    Measured 2026-11-10: the model dropped such a filter and answered for every region."""
+    allowed = access.allowed_dimensions(policy, layer, role)
+    for name, dim in layer.dimensions.items():
+        if name in allowed:
+            continue
+        for v in dim.values:
+            if re.search(rf"(?<![A-Za-z]){re.escape(v)}(?![A-Za-z])", question):
+                return (f"Breaking down or filtering by {name!r} is not available for your role. "
+                        f"You can use: {', '.join(allowed) or 'none'}.")
+    return None
+
+
 def plan_question(question, role, layer, policy, data_from, data_as_of, model=None):
     """Plan one question for one role. Never raises for model trouble: returns 'failed'."""
     try:
@@ -301,7 +351,10 @@ def plan_question(question, role, layer, policy, data_from, data_as_of, model=No
     outside = names_rows_outside_access(question, layer, access.role_rules(policy, role))
     if outside:  # measured: the model sometimes dropped "NA" and planned all of its rows
         return PlannerResult(behavior="refuse", message=outside)
-    deps = PlannerDeps(layer, policy, role, data_from, data_as_of)
+    forbidden = names_forbidden_breakdown(question, layer, policy, role)
+    if forbidden:
+        return PlannerResult(behavior="refuse", message=forbidden)
+    deps = PlannerDeps(layer, policy, role, data_from, data_as_of, question=question)
     try:
         run = agent.run_sync(question, deps=deps, model=model or default_model(),
                              usage_limits=UsageLimits(request_limit=MAX_REQUESTS,

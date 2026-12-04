@@ -5,14 +5,17 @@
 3. Direction words (rose, fell...) match the sign of the change they describe.
 4. Every result used was produced in this request, for this role.
 5. No hidden column names or hidden values (emails, customer names).
-6. No causal claims: there is no evidence for a cause yet (driver analysis is phase 6).
+6. No causal words (because, due to...): the data shows where a change is, not why.
+7. No unit written twice: placeholders already render with their unit (%, $, points).
+8. A row-filtered role's numbers are never called company-wide.
+9. Group names in the text are covered by a result (a filter, a breakdown or the row filter).
 
 Returns a list of problems; empty means the draft passes.
 """
 
 import re
 
-from analyst.facts import PLACEHOLDER, key_of
+from analyst.facts import PLACEHOLDER, fmt, key_of
 
 UP = {"rose", "rise", "rises", "risen", "rising", "increased", "increase", "increases", "grew",
       "grow", "grows", "growth", "climbed", "gained", "up", "higher", "jumped", "jump"}
@@ -23,6 +26,9 @@ CAUSAL = re.compile(r"\b(because|caused|causes|cause|due to|driven by|drove|resu
 # Numbers that carry no data: years, quarters, ISO dates.
 ALLOWED_NUMBERS = re.compile(r"\b(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?\b|\bQ[1-4]\b")
 SENTENCE = re.compile(r"[^.!?;\n]+")
+WHOLE_COMPANY = re.compile(r"\b(?:all|every|each of the) regions?\b|\bacross regions\b|"
+                           r"\bcompany[- ]wide\b|\b(?:whole|entire|total) company\b|"
+                           r"\bglobal(?:ly)?\b|\bworldwide\b", re.I)
 
 
 def base_field(field):
@@ -37,8 +43,10 @@ def plain_text_ok(text, hidden_terms):
             and not any(t.lower() in low for t in hidden_terms))
 
 
-def verify(draft, table, results, role, hidden_terms):
-    """draft: WriterDraft. table: {(rid, field): Fact}. results: this request's ResultSets."""
+def verify(draft, table, results, role, hidden_terms, row_filter=None, layer=None):
+    """draft: WriterDraft. table: {(rid, field): Fact}. results: this request's ResultSets.
+    row_filter: the role's mandatory filter, if any (its results never cover everything).
+    layer: the semantic layer, for the group-name check (skipped without it)."""
     problems = []
     text = draft.answer
 
@@ -100,8 +108,60 @@ def verify(draft, table, results, role, hidden_terms):
     if "@" in text or any(t.lower() in low for t in hidden_terms):
         problems.append("the text mentions a hidden column or a hidden value")
 
-    # 6. no causal claims (no evidence for causes in phase 5)
+    # 6. no causal claims: the data can't prove a cause
     m = CAUSAL.search(text)
     if m:
         problems.append(f"{m.group(0)!r} claims a cause, but no cause was measured")
+
+    # 7. no unit written twice (measured: "0.58 percentage points percentage points (19.60%%)")
+    problems += doubled_units(text, table)
+
+    # 8. a row-filtered role's numbers are never company-wide
+    # (measured: an EU manager got "Total revenue across all regions ... $41,715", EU only)
+    if row_filter:
+        m = WHOLE_COMPANY.search(PLACEHOLDER.sub(" ", text))
+        if m:
+            problems.append(f"{m.group(0)!r}: these results cover only {row_filter.dimension} "
+                            f"{', '.join(row_filter.values)} (the user's access); say that instead")
+
+    # 9. only name groups the results cover (measured: "Revenue in LATAM for 2025 was
+    # $982,240" from a company-wide result, after the planner dropped the filter)
+    if layer is not None:
+        problems += uncovered_groups(text, results, layer, row_filter)
+    return problems
+
+
+def uncovered_groups(text, results, layer, row_filter=None):
+    """Group names (EU, SMB, pro...) in the text that no result is filtered to or broken down by."""
+    from analyst.planner import named_values  # here, to avoid an import cycle at load time
+    covered = set()
+    for r in results.values():
+        for f in r.plan.filters:
+            covered |= {v.lower() for v in f.values}
+        for row in r.rows:
+            covered |= {str(row[d]).lower() for d in r.plan.dimensions}
+    if row_filter:
+        covered |= {v.lower() for v in row_filter.values}
+    named = named_values(PLACEHOLDER.sub(" ", text), layer)
+    return [f"the text names {v!r}, but no result is limited to or broken down by it"
+            for v in named if v not in covered]
+
+
+def doubled_units(text, table):
+    """A placeholder's value already includes its unit; the text must not add it again."""
+    problems = []
+    for m in PLACEHOLDER.finditer(text):
+        rid, field = key_of(m)
+        f = table.get((rid, base_field(field)))
+        if f is None:
+            continue  # check 1 already reports it
+        shown = fmt(f)
+        before, after = text[:m.start()].rstrip().lower(), text[m.end():].lstrip().lower()
+        doubled = ((shown.endswith("%") and re.match(r"%|percent\b", after))
+                   or (shown.endswith("percentage points")
+                       and re.match(r"(percentage )?points?\b|pp\b|%", after))
+                   or ("$" in shown and (before.endswith("$") or re.match(r"usd\b|dollars?\b", after))))
+        if doubled:
+            problems.append(f"{m.group(0)} already includes its unit (it shows as {shown!r}); "
+                            "don't write the unit again next to it")
     return problems

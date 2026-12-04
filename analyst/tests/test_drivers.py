@@ -1,4 +1,4 @@
-"""Phase 6: driver analysis finds every planted story (numbers from data/PLANTED.md).
+"""Driver analysis finds every planted story (numbers from data/PLANTED.md).
 
 PLANTED.md was measured by data/check_planted.py, which reads the database
 directly. Here the same numbers must come out through the full safe path

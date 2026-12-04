@@ -13,7 +13,7 @@ class Filter(BaseModel):
 
 
 class QueryPlan(BaseModel):
-    """What to compute. Filled by the planner LLM later; never contains SQL."""
+    """What to compute. Filled by the planner LLM; never contains SQL."""
     model_config = ConfigDict(extra="forbid", frozen=True)
     metric: str
     start: date  # first day included

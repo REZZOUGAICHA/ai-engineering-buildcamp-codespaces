@@ -227,7 +227,10 @@ def test_eu_manager_naming_another_region_is_refused_before_any_model_call(layer
     ("ceo", "What was revenue in NA in 2025?"),                        # no row filter
 ])
 def test_the_guard_does_not_fire_without_a_reason(layer, policy, role, question):
-    s = Script(answer({"metric": "revenue", **MARCH}))
+    # The plan carries the filter the question names: since 2026-11-11 a plan that
+    # drops a named value ("NA") is sent back to the model (test_eval_fixes.py).
+    filters = [{"dimension": "region", "values": ["NA"]}] if role == "ceo" else []
+    s = Script(answer({"metric": "revenue", **MARCH, "filters": filters}))
     assert plan_with(s, role, layer, policy, question=question).behavior == "answer"
 
 

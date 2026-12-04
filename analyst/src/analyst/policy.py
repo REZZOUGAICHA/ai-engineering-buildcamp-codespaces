@@ -110,6 +110,15 @@ def authorize(plan, role, policy, layer):
                  min_group_size=policy.min_group_size)
 
 
+def hidden_note(k):
+    return f"A result built from fewer than {k} customers was hidden."
+
+
+def was_hidden(notes):
+    """True if a value in these notes was blanked by the minimum group size rule."""
+    return any(n.startswith("A result built from fewer than") for n in notes)
+
+
 def protect_small_groups(rows, query, layer, k):
     """Merge or blank result rows built from fewer than k customers.
 
@@ -129,9 +138,11 @@ def protect_small_groups(rows, query, layer, k):
     for group in periods.values():
         if not dims:
             for r in group:
-                if r["_n_entities"] < k:
+                # 0 customers: nothing exists, so nothing is private; keep what SQL
+                # returned (a count of 0 is a true 0). 1 to k-1: one customer's data.
+                if 0 < r["_n_entities"] < k:
                     r["value"] = None
-                    notes.append(f"A result built from fewer than {k} customers was hidden.")
+                    notes.append(hidden_note(k))
             out += group
             continue
         small = [r for r in group if r["_n_entities"] < k]

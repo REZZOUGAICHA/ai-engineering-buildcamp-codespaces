@@ -4,8 +4,8 @@ Run from the analyst/ folder, after generate.py:
     uv run python data/check_planted.py
 
 Prints PASS/FAIL per check with the measured numbers. Exit code 1 if any fails.
-This is a Phase 0 sanity check written with plain SQL. It does not use the
-semantic layer, so it can later serve as an independent ground truth for it.
+Written with plain SQL on purpose: it doesn't use the semantic layer, so it
+also works as an independent ground truth for it.
 """
 
 import hashlib
