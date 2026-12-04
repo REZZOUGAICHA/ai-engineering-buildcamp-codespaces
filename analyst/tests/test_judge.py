@@ -12,13 +12,14 @@ from analyst.executor import Executor
 
 dotenv.load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
+# Skip before importing judge: it builds the model at import time and fails with no key
+# (CI has no .env). A skipif marker is too late, it is read only after the imports run.
+if not os.getenv("GROQ_API_KEY"):
+    pytest.skip("needs GROQ_API_KEY in .env", allow_module_level=True)
+
 from judge import assert_criteria  # noqa: E402  (needs the keys loaded first)
 
-pytestmark = [
-    pytest.mark.llm,
-    pytest.mark.anyio,
-    pytest.mark.skipif(not os.getenv("GROQ_API_KEY"), reason="needs GROQ_API_KEY in .env"),
-]
+pytestmark = [pytest.mark.llm, pytest.mark.anyio]
 
 
 @pytest.fixture
